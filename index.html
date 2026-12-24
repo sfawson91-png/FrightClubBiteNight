@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#12060a" />
+    <title>Fright Club: Bite Night</title>
+    <link rel="icon" href="assets/fright-club-fangs.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Cinzel:wght@600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="shell">
+      <canvas id="game" width="1280" height="720" aria-label="Fright Club Bite Night game canvas"></canvas>
+
+      <div id="title-screen" class="overlay visible">
+        <img class="wordmark" src="assets/fright-club-wordmark.png" alt="Fright Club" />
+        <p class="subtitle">BITE NIGHT</p>
+        <p class="tagline">A moonlit dash through the haunted grounds. Choose your monster, leap, and race the crypt gate.</p>
+        <div class="controls-card">
+          <div><strong>Move</strong> Arrow keys or A / D</div>
+          <div><strong>Jump</strong> Space, W, or Up — tap for a hop, hold for height</div>
+          <div><strong>Attack</strong> J, K, X, Z, or Shift — Bite, Swipe, or Spit</div>
+          <div><strong>Pause</strong> Esc or P &nbsp;·&nbsp; <strong>Mute</strong> M &nbsp;·&nbsp; <strong>Restart</strong> R</div>
+        </div>
+        <div class="row">
+          <button id="start-btn" class="primary-btn" type="button">Start the Night</button>
+          <button id="studio-btn-title" class="ghost-btn" type="button">Sprite Studio</button>
+        </div>
+        <p class="hint">Keyboard and touch both work. Sound unlocks on first input.</p>
+      </div>
+
+      <div id="select-screen" class="overlay">
+        <h2>Choose Your Monster</h2>
+        <p class="select-hint">Tap a card, or use Left / Right and Enter</p>
+        <div class="monster-cards">
+          <button class="monster-card selected" data-character="vampire" type="button">
+            <canvas width="192" height="192" data-preview="vampire" aria-hidden="true"></canvas>
+            <strong>Vampire</strong>
+            <span>Crimson Bite</span>
+            <em>Close-range crimson fang slash</em>
+          </button>
+          <button class="monster-card" data-character="werewolf" type="button">
+            <canvas width="192" height="192" data-preview="werewolf" aria-hidden="true"></canvas>
+            <strong>Werewolf</strong>
+            <span>Claw Swipe</span>
+            <em>Fast wide-reach triple claw swipe</em>
+          </button>
+          <button class="monster-card" data-character="swampthing" type="button">
+            <canvas width="192" height="192" data-preview="swampthing" aria-hidden="true"></canvas>
+            <strong>Swamp Thing</strong>
+            <span>Water Spit</span>
+            <em>Ranged pressurized water-jet projectile</em>
+          </button>
+        </div>
+        <button id="select-back-btn" class="ghost-btn" type="button">Back</button>
+      </div>
+
+      <div id="pause-screen" class="overlay">
+        <h2>Paused</h2>
+        <p>The night can wait. The crypt cannot.</p>
+        <div class="row">
+          <button id="resume-btn" class="primary-btn" type="button">Resume</button>
+          <button id="pause-restart-btn" class="ghost-btn" type="button">Restart</button>
+          <button id="pause-change-btn" class="ghost-btn" type="button">Change Monster</button>
+        </div>
+      </div>
+
+      <div id="win-screen" class="overlay">
+        <img class="fangs-badge" src="assets/fright-club-fangs.jpg" alt="" />
+        <h2>Crypt Gate Cleared</h2>
+        <p id="win-stats"></p>
+        <div class="row">
+          <button id="win-restart-btn" class="primary-btn" type="button">Bite Again</button>
+          <button id="win-change-btn" class="ghost-btn" type="button">Change Monster</button>
+        </div>
+      </div>
+
+      <div id="lose-screen" class="overlay">
+        <h2>The Night Wins… For Now</h2>
+        <p id="lose-stats"></p>
+        <div class="row">
+          <button id="lose-restart-btn" class="primary-btn" type="button">Try Again</button>
+          <button id="lose-change-btn" class="ghost-btn" type="button">Change Monster</button>
+        </div>
+      </div>
+
+      <div id="hud" class="hud hidden">
+        <div class="hud-left">
+          <div id="health-pips" class="pips" aria-label="Health"></div>
+          <div id="score-label">SCORE 0</div>
+          <div id="combo-label" class="combo hidden">COMBO x1</div>
+        </div>
+        <div class="hud-right">
+          <button id="studio-btn-hud" class="icon-btn" type="button">STUDIO</button>
+          <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute">SOUND ON</button>
+          <button id="pause-btn" class="icon-btn" type="button">PAUSE</button>
+        </div>
+      </div>
+
+      <div id="touch" class="touch hidden" aria-hidden="true">
+        <div class="touch-left">
+          <button class="touch-btn" data-touch="left" type="button">◀</button>
+          <button class="touch-btn" data-touch="right" type="button">▶</button>
+        </div>
+        <div class="touch-right">
+          <button class="touch-btn bite" data-touch="bite" type="button">BITE</button>
+          <button class="touch-btn jump" data-touch="jump" type="button">JUMP</button>
+        </div>
+      </div>
+    </div>
+    <div id="studio-root" aria-label="32-bit Sprite Studio"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
