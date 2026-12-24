@@ -1,0 +1,241 @@
+#studio-root {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #0b0710;
+  color: #f4efe6;
+  font-family: "Press Start 2P", Cinzel, Georgia, serif;
+}
+
+#studio-root.open {
+  display: block;
+}
+
+.studio-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #3a2030;
+  background: #140c16;
+}
+
+.studio-top strong {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #ffd7de;
+}
+
+.studio-actions,
+.studio-toolbar,
+.studio-row,
+.frame-strip,
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.studio-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 180px 1fr 240px;
+}
+
+.studio-roster,
+.studio-side {
+  overflow: auto;
+  padding: 10px;
+  background: #100c14;
+  border-right: 1px solid #2a1824;
+}
+
+.studio-side {
+  border-right: 0;
+  border-left: 1px solid #2a1824;
+}
+
+.studio-stage {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.studio-toolbar,
+.studio-timeline {
+  padding: 8px;
+  background: #140c16;
+  border-bottom: 1px solid #2a1824;
+}
+
+.studio-sizes {
+  margin-top: 6px;
+}
+
+.studio-canvas-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-timeline {
+  flex: 0 0 auto;
+}
+
+#studio-canvas,
+#studio-preview,
+.roster-item canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#studio-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.studio-label {
+  font-size: 9px;
+  margin: 0 0 8px;
+  color: #ffb0c0;
+}
+
+.roster-item,
+.layer-item,
+.studio-shell button {
+  font-family: "Press Start 2P", Cinzel, Georgia, serif;
+  font-size: 8px;
+  color: #f4efe6;
+  background: #1c1420;
+  border: 1px solid #4a2838;
+  padding: 6px 7px;
+  cursor: pointer;
+}
+
+.roster-item,
+.layer-item {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.roster-item.active,
+.layer-item.active,
+.studio-shell button.active,
+.frame-strip button.active {
+  border-color: #f04a62;
+  background: #3a1420;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.swatch {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #5a3040;
+}
+
+.swatch.transparent {
+  background:
+    linear-gradient(45deg, #2a2230 25%, transparent 25%),
+    linear-gradient(-45deg, #2a2230 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2a2230 75%),
+    linear-gradient(-45deg, transparent 75%, #2a2230 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.swatch.active {
+  outline: 2px solid #ffe08a;
+}
+
+.studio-preview-box {
+  margin-top: 12px;
+}
+
+#studio-preview {
+  width: 192px;
+  height: 192px;
+  background: #120c18;
+  border: 1px solid #3a2030;
+}
+
+.studio-status {
+  min-height: 28px;
+  font-size: 8px;
+  color: #cbb8c4;
+}
+
+.studio-row label {
+  font-size: 8px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.studio-row input[type="number"] {
+  width: 42px;
+  background: #1c1420;
+  color: #f4efe6;
+  border: 1px solid #4a2838;
+}
+
+@media (max-width: 900px) {
+  .studio-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .studio-roster {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid #2a1824;
+  }
+
+  .studio-roster .studio-label {
+    display: none;
+  }
+
+  .roster-item {
+    width: auto;
+    min-width: 120px;
+  }
+
+  .studio-side {
+    border-left: 0;
+    border-top: 1px solid #2a1824;
+    max-height: 34vh;
+  }
+
+  .studio-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.cache/
+.DS_Store
+.env*
+uploads/
+*.log
+.vscode/
+.idea/
